@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from typing import Optional
 from pydantic import BaseModel
+
+from blog import schemas
 app = FastAPI()
 
 
@@ -22,7 +24,7 @@ def unpublished():
     return {'data': 'all unpublished blogs'}
 
 
-@app.get('/blog/{id}')
+@app.get('/blog/{id}', response_model=schemas.ShowBlog)
 def show(id: int):
     return {'data': id}
 
